@@ -1,5 +1,7 @@
 # The Gumowski–Mira Attractor Explorer
 
+![Orbit portrait](Screenshot.png)
+
 **An interactive exploration of a mathematical map born from research into nonlinear dynamics and accelerator physics.**
 
 This project provides a self-contained, browser-based explorer for the Gumowski–Mira map. It allows you to investigate how small changes in the parameters and initial conditions can produce remarkably different patterns.

@@ -152,6 +152,7 @@ Its purpose is not merely to generate attractive pictures. It is to let readers 
 The images are the starting point for mathematical questions, not the answers to them.
 
 **Author:** Ralf Becker (@ratwolf)  
-**Related essay:** *The Mythic Bird: A Picture Born from a Beam Problem*  
+**Related essay:**[The Mythic Bird: A Picture Born from a Beam Problem](https://medium.com/@ratwolf/the-mythic-bird-a-picture-born-from-a-beam-problem-f36e861f4e9b)
+
 **Implementation:** HTML, CSS, JavaScript and Canvas API  
 **Dependencies:** None

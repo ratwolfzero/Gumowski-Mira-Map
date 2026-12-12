@@ -1,4 +1,4 @@
-"""Gumowski–Mira attractor explorer (PySide6).
+"""Gumowski–Mira map explorer (PySide6).
 
     pip install PySide6 numpy        # numba is optional but makes it much faster
     python gumowski_mira_qt.py
@@ -167,7 +167,7 @@ class FSlider(QWidget):
 class Win(QWidget):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle('Gumowski–Mira attractor')
+        self.setWindowTitle('Gumowski–Mira map explorer')
         self.P = dict(next(iter(PRESETS.values())))
         self.sweeping, self.t, self.last = False, 0.0, 0.0
         self.canvas = Canvas(self.P)

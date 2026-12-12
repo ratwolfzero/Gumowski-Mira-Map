@@ -12,7 +12,7 @@ No installation, Python environment, external libraries or internet connection a
 
 ### Run locally
 
-1. Download `gumowski-mira.html` from this repository.
+1. Download `gumowski_mira.html` from this repository.
 2. Double-click the downloaded file.
 3. It opens in your default web browser.
 4. Adjust the parameters and explore the resulting orbits.
@@ -29,11 +29,11 @@ It is entirely self-contained: all calculations and visualisation take place loc
 - **Sweep:** Continuously vary one parameter to explore transitions between different patterns.
 - **Speed:** Adjust the speed of the parameter sweep.
 - **Dots:** Change the size of the plotted points.
-- **Draw:** Control the number of points added during each animation frame.
+- **Draw:** Control how many points are added per animation frame while an orbit is drawn in (not used during Sweep, which draws each orbit in full).
 - **Colour by time:** Colour points according to their position along the orbit.
 - **Replay:** Recalculate and redraw the orbit.
 
-The application also detects escaping trajectories and reports them below the plot.
+The application also flags escaping trajectories below the plot. An orbit counts as escaped if |x| or |y| reaches 1,000, or becomes non-finite, within the computed iterations.
 
 ## A picture born from a beam problem
 
@@ -71,7 +71,7 @@ The parameters are:
 
 - **a:** Controls the nonlinear contribution involving the previous y-coordinate.
 - **b:** Controls the strength of the cubic contribution.
-- **μ:** Controls the shape of the nonlinear function \(f(x)\).
+- **μ:** Controls the shape of the nonlinear function $f(x)$.
 - **x₀, y₀:** Specify the initial point of the trajectory.
 
 Starting from this point, the map is applied repeatedly. Each iteration produces a new pair of coordinates, which becomes the input for the next iteration.
@@ -82,7 +82,7 @@ The resulting sequence of points forms the orbit displayed in the canvas.
 
 A small change in a parameter can alter the geometry of the resulting orbit considerably.
 
-Depending on the chosen values, the trajectory may form compact structures, intricate wings, swirling patterns or other complicated configurations. Some parameter combinations also produce trajectories that escape to infinity.
+Depending on the chosen values, the trajectory may form compact structures, intricate wings, swirling patterns or other complicated configurations. Some parameter combinations also produce trajectories that escape to infinity. In this explorer, for example, μ = ±1 does so (with a > 0 the orbit drifts steadily off along x), as do some values of μ when a = 0.
 
 This is an important distinction: not every parameter combination produces a bounded attractor.
 
@@ -107,6 +107,8 @@ For each new parameter combination, the program:
 During a parameter sweep, a shorter orbit of 30,000 points is calculated for each parameter setting.
 
 The warm-up period is a numerical choice, not a proof of convergence or of the existence of an attractor.
+
+Likewise, the escape test is a numerical criterion, not a proof: it checks every iteration, including the warm-up, against a limit of 1,000 and also treats NaN or infinite values as escaped.
 
 The application is intended as an exploratory visualisation tool, not as a substitute for mathematical stability analysis.
 
@@ -152,7 +154,7 @@ Its purpose is not merely to generate attractive pictures. It is to let readers 
 The images are the starting point for mathematical questions, not the answers to them.
 
 **Author:** Ralf Becker (@ratwolf)  
-**Related essay:**[The Mythic Bird: A Picture Born from a Beam Problem](https://medium.com/@ratwolf/the-mythic-bird-a-picture-born-from-a-beam-problem-f36e861f4e9b)
+**Related essay:** [The Mythic Bird: A Picture Born from a Beam Problem](https://medium.com/@ratwolf/the-mythic-bird-a-picture-born-from-a-beam-problem-f36e861f4e9b)
 
 **Implementation:** HTML, CSS, JavaScript and Canvas API  
 **Dependencies:** None

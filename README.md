@@ -1,4 +1,4 @@
-# The Gumowski–Mira Attractor Explorer
+# The Gumowski–Mira Map Explorer
 
 ![Orbit portrait](Screenshot.png)
 

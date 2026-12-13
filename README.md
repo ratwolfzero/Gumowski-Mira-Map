@@ -139,12 +139,12 @@ The original proceedings have not been independently consulted for this project.
 - **C. Letellier:** Historical background on the Gumowski–Mira map and its development.  
   [Article](https://www.atomosyd.net/spip.php?article98)
 
-- **Ambika:** Research on nonlinear maps and chaotic dynamics.  
+- **G. Ambika and K. Ambika (2006):** *Intermittency and Synchronisation in Gumowski-Mira Maps.*  
   [arXiv: nlin/0606005](https://arxiv.org/abs/nlin/0606005)
 
-- **Fatoyinbo and Ghosh:** Further work on nonlinear dynamical systems.  
+- **H. O. Fatoyinbo and I. Ghosh (2026):** *Collective Phase Reorganization and Cluster Synchronization in Networks of Coupled Gumowski–Mira Maps.*  
   [arXiv: 2607.03686](https://arxiv.org/abs/2607.03686v2)
-
+  
 ## Project scope
 
 This explorer is intended to make a mathematical recurrence accessible through direct experimentation.

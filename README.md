@@ -35,6 +35,15 @@ It is entirely self-contained: all calculations and visualisation take place loc
 
 The application also flags escaping trajectories below the plot. An orbit counts as escaped if |x| or |y| reaches 1,000, or becomes non-finite, within the computed iterations.
 
+### Python versions
+
+The repository also includes two Python versions of the explorer. They are not needed for the browser explorer.
+
+- `gumowski_mira_mpl.py`: Matplotlib interface, works with any interactive backend. Install with `pip install matplotlib numpy`.
+- `gumowski_mira_qt.py`: Qt interface. Install with `pip install PySide6 numpy`.
+
+Run either with `python <script name>`. Both use the same map, warm-up (2,000 steps) and escape limit (1,000) as the browser explorer. [Numba](https://numba.pydata.org/) (`pip install numba`) is optional: with it, the scripts compute up to 100,000 points (30,000 per frame during a sweep), as in the browser. Without it they fall back to pure Python with 30,000 and 8,000 points.
+
 ## A picture born from a beam problem
 
 The Gumowski–Mira map belongs to the history of nonlinear dynamics and its close connection with numerical research.
@@ -144,7 +153,7 @@ The original proceedings have not been independently consulted for this project.
 
 - **H. O. Fatoyinbo and I. Ghosh (2026):** *Collective Phase Reorganization and Cluster Synchronization in Networks of Coupled Gumowski–Mira Maps.*  
   [arXiv: 2607.03686](https://arxiv.org/abs/2607.03686v2)
-  
+
 ## Project scope
 
 This explorer is intended to make a mathematical recurrence accessible through direct experimentation.

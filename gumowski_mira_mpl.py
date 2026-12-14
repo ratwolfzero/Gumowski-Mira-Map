@@ -151,7 +151,7 @@ class Explorer:
         # check boxes
         self.chk = CheckButtons(box([0.70, 0.155, 0.285, 0.095]),
                                 ['Colour by time along the orbit', 'Dark canvas'],
-                                [False, False])
+                                [False, False], useblit=False)
         for t in self.chk.labels:
             t.set_fontsize(9)
         self.chk.on_clicked(self.on_check)

@@ -25,9 +25,9 @@ MAXN = 100_000 if FAST else 30_000      # points drawn in the reveal animation
 SWN = 30_000 if FAST else 8_000         # points per frame while sweeping
 
 # key: (min, max, step, decimals, label)
-R = {'a':  (0.0, 0.02, 0.0001, 4, 'a'),
+R = {'a':  (0.0, 0.02, 0.00001, 5, 'a'),
      'b':  (0.01, 0.2, 0.001, 3, 'b'),
-     'mu': (-1.0, 1.0, 0.001, 3, 'μ'),
+     'mu': (-1.0, 1.0, 0.0001, 4, 'μ'),
      'x0': (-10.0, 10.0, 0.1, 1, 'x₀'),
      'y0': (-10.0, 10.0, 0.1, 1, 'y₀')}
 

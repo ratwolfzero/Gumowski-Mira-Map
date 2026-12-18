@@ -6,7 +6,7 @@ Interactive simulation of a ring of diffusively coupled Gumowski–Mira (GM) map
 
 N identical nodes (default N = 50) on a ring with periodic boundaries, coupled through x only:
 
-```
+```txt
 F(x)  = μx + 2(1 − μ)x² / (1 + x²)
 u_i   = y_i + a·y_i(1 − b·y_i²) + F(x_i)
 x_i'  = (1 − ε)·u_i + ε/(2k) · Σ_{d=1..k} (x_{i−d} + x_{i+d})
@@ -23,7 +23,7 @@ y_i'  = −x_i + F(x_i')
 
 Requires `numpy` and `matplotlib`.
 
-```
+```txt
 python coupled_GM_maps.py                      # interactive window
 python coupled_GM_maps.py --preset 5           # start from paper state 0–7 (default 2)
 python coupled_GM_maps.py --n 100 --seed 3
@@ -37,7 +37,7 @@ GUI controls: sliders for ε, μ, a, b, k and steps per frame; **Reset ICs** (ne
 Slider ranges are wider than the region the paper explored:
 
 | | GUI slider | Paper |
-|---|---|---|
+| --- | --- | --- |
 | μ | [−0.9, 0.9] | [−0.6, 0.6] |
 | ε | [0, 0.5] | [0, 0.30] |
 | (a, b) | a ∈ [0, 0.4], b ∈ [0.01, 0.2] | two pairs only: (0.01, 0.05) and (0.33, 0.10) |
@@ -50,7 +50,7 @@ Outside the paper's region nothing here has been compared with the paper. In 150
 Definitions follow the paper.
 
 | Quantity | Definition |
-|---|---|
+| --- | --- |
 | E | Variance of the x_i about their mean (not normalised): (1/N) Σ (x_i − x̄)² |
 | N_c | Sort the x_i; N_c = 1 + number of adjacent gaps larger than η = 0.05 |
 | λ | Largest Lyapunov exponent, two-trajectory method: perturbation 10⁻⁸, renormalised every step, averaged after 1500 settling steps. Finite-time estimate. |
@@ -58,7 +58,7 @@ Definitions follow the paper.
 State label (paper Table IV; λ_tol = 10⁻³, E_tol = 10⁻⁸, N_c* = 3):
 
 | Condition | State |
-|---|---|
+| --- | --- |
 | N_c = 1, E ≤ E_tol | synchronized (periodic / neutral / chaotic by λ; fixed points count as period-1, as in the paper) |
 | 2 ≤ N_c ≤ 3, E > E_tol | periodic / neutral / chaotic cluster |
 | N_c > 3 | incoherent (chaotic if λ > λ_tol) |
@@ -69,7 +69,7 @@ The label is "settling …" in the GUI until λ is available (at least 200 sampl
 ### Protocol compared with the paper
 
 | | Paper | `--check` | GUI |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Transient discarded | 1500 steps | 1500 steps | 1500 steps (for λ) |
 | E | mean over the next 2000 steps | mean over the next 2000 steps | mean over the last 200 steps |
 | N_c | rounded median of 20 samples spread over those 2000 steps | median over all 2000 steps | median over the last 200 steps |
@@ -86,7 +86,7 @@ The label is "settling …" in the GUI until λ is available (at least 200 sampl
 States 0–7 are the paper's representative states (Figs. 5–6). Script values come from `--check --trials 4` (N = 50, 1500 settling + 2000 measured steps): median N_c over runs, and λ range over runs.
 
 | # | State | a, b | μ | ε | N_c (script) | N_c at ε = 0 | N_c (paper) |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | A: synchronized fixed point | 0.01, 0.05 | 0.5760 | 0.2940 | 1 | 12 | 1 |
 | 1 | A: periodic cluster (multistable†) | 0.01, 0.05 | 0.4918 | 0.0174 | 1† | 6 | 1† |
 | 2 | A: chaotic cluster (metastable‡) | 0.01, 0.05 | −0.5760 | 0.2928 | 2 | 37 | 2 |
@@ -99,7 +99,7 @@ States 0–7 are the paper's representative states (Figs. 5–6). Script values 
 Largest Lyapunov exponent, same states, in three windows:
 
 | # | λ, `--check` window (1500 + 2000) | λ, paper's spectrum window (5000 + 20 000) | λ₁ paper (complete QR spectrum, same window) |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 0 | −0.169 | −0.1691 | −0.1691 |
 | 1 | −0.004 | −0.0038 | −0.0038 |
 | 2 | +0.11 … +0.20 | +0.142, +0.149 in 2 of 4 runs; the other 2 had synchronized part-way through, giving −0.09, −0.10 | +0.1592 |
@@ -140,6 +140,7 @@ The classification uses 3500 steps, as in the paper. Three presets behave differ
 Compared against arXiv v2 of the paper.
 
 **Checked against independent implementations** (throwaway scripts, not part of this repo):
+
 - the vectorised map against a per-node scalar loop, for k = 1, 2, 3, 5, 7 and N from 7 to 50, agreeing to rounding error;
 - the two-trajectory λ against a tangent-vector calculation with the analytic Jacobian, on all eight presets (agreement within about 0.002);
 - model equations, thresholds, preset parameters and quoted λ₁ values against the paper's text and tables;
@@ -149,11 +150,13 @@ Compared against arXiv v2 of the paper.
 **Agreement with the paper.** At the paper's windows the script reproduces λ₁ for all eight states. N_c agrees for states 0, 2, 3, 4, 5, 6 and 7 (state 7: 35 in the four-trial table, 36 with 50 starts, 36 in the paper; state 5: 3 matches Table V, not the text). Median E over 50 starts under the paper's protocol matches Table V for states 5, 6 and 7 (8.7 vs 8.5; 1.6×10⁻² vs 1.2×10⁻²; 4.42 vs 4.43) and for state 0 (both essentially zero). State 1 matches in its cluster / synchronized split, and in its median E when the transient is 5000 steps rather than the stated 1500. State 6 reproduces the paper's own sensitivity to the observation window. State 2's chaotic-cluster / synchronized split agrees with Table II within sampling error, and the script shows a long synchronization transient that the paper does not appear to discuss.
 
 **Open discrepancies** (on the paper's side, or unexplained).
+
 - State 1: the paper's median E of 8.6×10⁻¹⁹ is reproduced with a 5000-step transient, not with the stated 1500 steps.
 - State 4: the paper's median E of 4.85×10⁻¹⁴ is reproduced by neither (script: 3×10⁻⁴⁴ at 1500 steps, 6×10⁻¹⁴⁰ at 5000). No single transient explains both this entry and state 1's, so the cause is unknown.
 - State 5: the paper's text says N_c = 2 for periodic clusters while its Table V gives 3.
 
 **Not implemented or not tested:**
+
 - complete Lyapunov spectra, so the paper's hyperchaos counts (19, 21 and 50 positive exponents) are untested;
 - the 200 × 200 (μ, ε) parameter scans;
 - N ≠ 50 (the paper reports N = 25 and 100 results that were not reproduced);

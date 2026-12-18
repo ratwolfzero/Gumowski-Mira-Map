@@ -33,7 +33,7 @@ It is entirely self-contained: all calculations and visualisation take place loc
 - **Colour by time:** Colour points according to their position along the orbit.
 - **Replay:** Recalculate and redraw the orbit.
 
-The application also flags escaping trajectories below the plot. An orbit counts as escaped if |x| or |y| reaches 1,000, or becomes non-finite, within the computed iterations.
+The application also flags escaping trajectories and exact fixed points below the plot. An orbit counts as escaped if |x| or |y| reaches 1,000, or becomes non-finite, within the computed iterations.
 
 ### Python versions
 
@@ -97,11 +97,19 @@ This is an important distinction: not every parameter combination produces a bou
 
 Nor should every intricate orbit automatically be described as a fractal. The geometry and long-term dynamics depend on the particular parameter regime and need to be investigated rather than assumed.
 
+### Two special starting points: (0, 0) and (1, 0)
+
+Because f(0) = 0 and f(1) = 1 for every μ, the points (0, 0) and (1, 0) are fixed points of the map for all a, b and μ. Start exactly there and the orbit never moves: the explorer shows a single dot and says so below the plot.
+
+For a > 0 neither point is stable, so the dot is a curiosity, not an attractor. The Jacobian determinant of the map is 1 + a(1 − 3by²), which is 1 + a on the x-axis, so nearby points are pushed apart. At (1, 0) the two eigenvalues are 1 and 1 + a; at (0, 0) their product is 1 + a, so at least one has modulus above 1. Any deviation, however small, grows and the orbit leaves the point. In a test with the default parameters, starting at (1, 10⁻¹²) or (0, 10⁻¹²) did exactly that. Only at a = 0, where the map preserves area, does (0, 0) become a neutral centre.
+
+The single dot therefore depends on exact arithmetic, and the slider values x₀ = 1, y₀ = 0 are exact in all three versions. At (0, 0) every term is exactly zero, so nothing can go wrong. At (1, 0) the textbook way of writing f needs care: it evaluates μ + (1 − μ), which in floating point is not always exactly 1. For 2,078 of the 20,001 values on the μ slider (about 10 %, all of them negative) it comes out as 1 − 2⁻⁵³. That rounding error alone was enough for the orbit to leave (1, 0) after a few hundred to a few thousand iterations and draw a full pattern, which looks like a bird for some μ. The explorer therefore evaluates the same function as f(x) = w + μ(x − w) with w = 2x²/(1 + x²). Here x − w is exactly 0 at x = 1, so f(1) = 1 exactly and the fixed point holds for every μ. Any other start, for example (1, 0.1), gives the usual orbit.
+
 ## Numerical implementation
 
 The explorer is written in plain JavaScript and uses the HTML5 Canvas API.
 
-The calculation follows the recurrence directly, without external numerical libraries.
+The calculation follows the recurrence directly, without external numerical libraries. f is evaluated in the algebraically equivalent form described above, so that (1, 0) is an exact fixed point.
 
 For each new parameter combination, the program:
 

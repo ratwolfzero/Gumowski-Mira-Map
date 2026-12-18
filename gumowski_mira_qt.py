@@ -42,13 +42,22 @@ LUT = np.array([[int(255 * c) for c in colorsys.hls_to_rgb(h / 360, .52, .85)]
 
 
 @njit
+def mapf(x, mu):
+    """f(x) = mu*x + 2(1-mu)x^2/(1+x^2), evaluated as w + mu*(x - w) with w = 2x^2/(1+x^2).
+    Same function, but exactly 1 at x = 1 (the textbook form can be off by one rounding
+    step), so the fixed point (1, 0) is not kicked off by floating-point noise."""
+    w = 2 * x * x / (1 + x * x)
+    return w + mu * (x - w)
+
+
+@njit
 def orbit(a, b, mu, x0, y0, n, warm, out):
     """Fill out[:n] with the orbit after `warm` skipped steps; return 0 if it escapes."""
     x = x0
     y = y0
     for i in range(warm + n):
-        xn = y + a * (1 - b * y * y) * y + mu * x + 2 * (1 - mu) * x * x / (1 + x * x)
-        y = -x + mu * xn + 2 * (1 - mu) * xn * xn / (1 + xn * xn)
+        xn = y + a * (1 - b * y * y) * y + mapf(x, mu)
+        y = -x + mapf(xn, mu)
         x = xn
         if not (abs(x) < 1e3 and abs(y) < 1e3):
             return 0
@@ -73,6 +82,7 @@ class Canvas(QWidget):
         self.cols = None
         self.buf = self.img = None
         self.dpr = 1.0
+        self.fixed = False               # orbit is a single point (exact fixed point)
 
     def resizeEvent(self, e):
         self.dpr = self.devicePixelRatioF()
@@ -94,9 +104,11 @@ class Canvas(QWidget):
         P = self.P
         self.n = int(orbit(P['a'], P['b'], P['mu'], P['x0'], P['y0'], self.nreq, WARM, self.pts))
         self.shown = 0
+        self.fixed = False
         self.buf[..., :3] = (8, 9, 11) if self.dark else (255, 255, 255)
         if self.n:
             xs, ys = self.pts[:self.n, 0], self.pts[:self.n, 1]
+            self.fixed = bool(xs.max() == xs.min() and ys.max() == ys.min())
             h, w = self.buf.shape[:2]
             sx, sy = max(xs.max() - xs.min(), 1e-3), max(ys.max() - ys.min(), 1e-3)
             self.sc = min(w * .94 / sx, h * .94 / sy)
@@ -289,7 +301,9 @@ class Win(QWidget):
             self.canvas.reveal(self.per.value())
         c = self.canvas
         self.status.setText('The orbit escapes to infinity for these values. Nudge a or μ.'
-                            if c.n == 0 else f'{c.shown:,} points'
+                            if c.n == 0 else
+                            'Fixed point: the orbit never moves. For a > 0 it is unstable, so any nearby start leaves it.'
+                            if c.fixed else f'{c.shown:,} points'
                             + ('' if FAST else '   (install numba for more points and a smoother sweep)'))
 
 

@@ -198,6 +198,7 @@ const state = {
   // orbit
   orbitLength: 0,       // points stored in orbitX/orbitY (0 when the orbit escaped)
   escaped: false,
+  fixedPoint: false,    // every stored point is identical: the start is an exact fixed point
   pointsShown: 0,       // points already painted; grows each frame to animate the draw-in
 
   // sweep: one parameter glides back and forth between its slider's min and max
@@ -225,11 +226,17 @@ const state = {
    x' = y + a(1 − b·y²)·y + f(x)
    y' = −x + f(x')
    f(x) = μx + 2(1 − μ)x² / (1 + x²)
-   f is written as two terms (μx, then nonlinearPart) so the arithmetic
-   is evaluated in exactly the same order as before.
+
+   Algebraically the same f is evaluated as  f(x) = w + μ(x − w),  w = 2x²/(1 + x²).
+   Reason: f(1) = 1 for every μ, so (1, 0) is a fixed point. The textbook form
+   computes μ + (1 − μ) at x = 1, which is not always exactly 1 in floating point
+   (for about 10 % of the negative μ values on the slider it is 1 − 2⁻⁵³). That
+   rounding error is enough to push the orbit off (1, 0), where it is unstable for
+   a > 0. In this form x − w is exactly 0 at x = 1, so f(1) = 1 exactly.
    ===================================================================== */
-function nonlinearPart(x, mu) {
-  return 2 * (1 - mu) * x * x / (1 + x * x);
+function mapF(x, mu) {
+  const w = 2 * x * x / (1 + x * x);
+  return w + mu * (x - w);
 }
 
 
@@ -244,8 +251,8 @@ function computeOrbit(count) {
   bounds.maxX = bounds.maxY = -Infinity;
 
   for (let i = 0; i < WARM_UP_STEPS + count; i++) {
-    const nextX = y + a * (1 - b * y * y) * y + mu * x + nonlinearPart(x, mu);
-    const nextY = -x + mu * nextX + nonlinearPart(nextX, mu);
+    const nextX = y + a * (1 - b * y * y) * y + mapF(x, mu);
+    const nextY = -x + mapF(nextX, mu);
     x = nextX;
     y = nextY;
 
@@ -269,6 +276,7 @@ function computeOrbit(count) {
 function restartDrawing() {
   state.orbitLength = computeOrbit(state.sweeping ? SWEEP_POINTS : MAX_POINTS);
   state.escaped = state.orbitLength === 0;
+  state.fixedPoint = !state.escaped && bounds.minX === bounds.maxX && bounds.minY === bounds.maxY;
   state.pointsShown = 0;
 
   paintBackground();
@@ -345,7 +353,9 @@ function drawNextBatch() {
 function updateStatusLine() {
   byId('status-line').textContent = state.escaped
     ? 'The orbit escapes to infinity for these values. Nudge a or μ.'
-    : `${state.pointsShown.toLocaleString()} points`;
+    : state.fixedPoint
+      ? 'Fixed point: the orbit never moves. For a > 0 it is unstable, so any nearby start leaves it.'
+      : `${state.pointsShown.toLocaleString()} points`;
 }
 
 let lastFrameTime = performance.now();
